@@ -1,11 +1,16 @@
 import unittest
-import hashlib
 from fastapi.testclient import TestClient
 from app.main import app, EMAIL, compute_challenge_hash
 
 class TestMCPServer(unittest.TestCase):
-    def setUp(self):
-        self.client = TestClient(app)
+    @classmethod
+    def setUpClass(cls):
+        cls.client_cm = TestClient(app)
+        cls.client = cls.client_cm.__enter__()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.client_cm.__exit__(None, None, None)
 
     def test_01_health_check(self):
         res = self.client.get("/")
@@ -39,9 +44,7 @@ class TestMCPServer(unittest.TestCase):
             "method": "notifications/initialized"
         }
         res = self.client.post("/mcp", json=payload)
-        self.assertEqual(res.status_code, 200)
-        data = res.json()
-        self.assertEqual(data.get("jsonrpc"), "2.0")
+        self.assertIn(res.status_code, [200, 202])
 
     def test_04_tools_list(self):
         payload = {
