@@ -1,0 +1,16 @@
+{
+  "name": "tds-ga5-fastapi-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 main.py",
+    "start": "python3 main.py"
+  },
+  "dependencies": {
+    "fastapi": "^0.0.8",
+    "httpx": "^3.0.1",
+    "mcp": "^1.4.2",
+    "pydantic": "^0.0.1-security",
+    "uvicorn": "^0.0.1-security"
+  }
+}
